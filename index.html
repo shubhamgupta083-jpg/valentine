@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will you be my Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <div class="icon-row">
+          <img src="assets/heart.svg" alt="Heart icon" />
+          <img src="assets/flower.svg" alt="Flower icon" />
+          <img src="assets/heart.svg" alt="Heart icon" />
+        </div>
+
+        <h1 class="headline">
+          <span class="script">Will you</span>
+          <span class="sans">be my Valentine?</span>
+        </h1>
+        <p class="subtext">
+          Just a tiny question with a big flutter. Choose wisely, cutie.
+        </p>
+
+        <div class="actions" aria-live="polite">
+          <button id="yesBtn" class="btn btn-yes" type="button">
+            YES 💗
+          </button>
+          <button id="noBtn" class="btn btn-no" type="button">NO</button>
+        </div>
+
+        <div class="love-note" aria-live="polite">
+          <div class="love-note__icons">
+            <img src="assets/heart.svg" alt="" />
+            <img src="assets/flower.svg" alt="" />
+            <img src="assets/heart.svg" alt="" />
+          </div>
+          <p>
+            Ruchika, you just made this day extra sweet. Sending you cozy hugs,
+            sparkles, and a whole bouquet of happy thoughts.
+          </p>
+        </div>
+
+      </section>
+
+      <div class="celebration-layer" aria-hidden="true"></div>
+
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+          <h2 id="modal-title">YAY, Ruchika! I love you 💖</h2>
+          <p>You made my heart do a happy twirl.</p>
+          <div class="modal-stickers" aria-hidden="true">
+            <span>💗</span>
+            <span>🌸</span>
+            <span>✨</span>
+            <span>💌</span>
+          </div>
+          <button class="btn btn-yes modal__close" type="button">Aww!</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

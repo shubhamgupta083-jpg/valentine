@@ -1,0 +1,338 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: light;
+  --blush: #ffd2ea;
+  --lavender: #c9b6ff;
+  --coral: #ff6f91;
+  --peach: #ffc2a6;
+  --mist: #f5f2ff;
+  --charcoal: #3b3553;
+  --muted: #a6a1b2;
+  --glass: rgba(255, 255, 255, 0.65);
+  --shadow: 0 24px 50px rgba(60, 40, 90, 0.2);
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: var(--charcoal);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--blush), var(--lavender));
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card {
+  width: min(860px, 92vw);
+  background: var(--glass);
+  border-radius: 32px;
+  padding: 42px clamp(28px, 5vw, 56px);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  z-index: 2;
+}
+
+.card.is-celebrating {
+  box-shadow: 0 30px 60px rgba(255, 111, 145, 0.28);
+}
+
+.icon-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.icon-row img {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 6px 10px rgba(255, 111, 145, 0.35));
+}
+
+.headline {
+  text-align: center;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.headline .script {
+  font-family: "Pacifico", "Segoe Script", cursive;
+  color: var(--coral);
+  display: block;
+}
+
+.headline .sans {
+  font-weight: 600;
+  display: block;
+}
+
+.subtext {
+  text-align: center;
+  font-size: 1.05rem;
+  color: #5e547a;
+  margin-bottom: 32px;
+}
+
+.actions {
+  position: relative;
+  height: 180px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 22px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.love-note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #5d5472;
+  box-shadow: 0 10px 22px rgba(78, 60, 110, 0.12);
+  display: grid;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.card.is-celebrating .love-note {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.love-note__icons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.love-note__icons img {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 6px 10px rgba(255, 111, 145, 0.3));
+  animation: pop-in 0.6s ease both;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 16px 38px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  position: absolute;
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(255, 111, 145, 0.35);
+  outline-offset: 4px;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #ff7aa8, var(--coral));
+  color: white;
+  box-shadow: 0 14px 26px rgba(255, 111, 145, 0.45);
+  left: 24px;
+  bottom: 24px;
+}
+
+.btn-yes:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 18px 32px rgba(255, 111, 145, 0.6);
+}
+
+.btn-no {
+  background: #d8d3e3;
+  color: #5c556f;
+  box-shadow: 0 10px 20px rgba(86, 73, 110, 0.2);
+  right: 24px;
+  bottom: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, left 0.35s ease,
+    top 0.35s ease;
+}
+
+.btn-no:hover {
+  transform: translateY(-1px);
+}
+
+
+.celebration-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.float-heart,
+.confetti {
+  position: absolute;
+  opacity: 0;
+}
+
+.float-heart {
+  width: 22px;
+  height: 22px;
+  animation: float-up 3.2s ease forwards;
+}
+
+.confetti {
+  width: 12px;
+  height: 16px;
+  border-radius: 4px;
+  animation: confetti-burst 2.4s ease forwards;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 35, 64, 0.45);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+}
+
+.modal.is-visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 32px 36px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  max-width: 360px;
+  transform: scale(0.96);
+  transition: transform 0.25s ease;
+}
+
+.modal.is-visible .modal-card {
+  transform: scale(1);
+}
+
+.modal-card h2 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  color: var(--coral);
+  font-family: "Pacifico", "Segoe Script", cursive;
+  font-weight: 400;
+}
+
+.modal-card p {
+  margin-bottom: 18px;
+  color: #5c5473;
+}
+
+.modal-stickers {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.modal-stickers span {
+  animation: float-sticker 1.6s ease-in-out infinite;
+}
+
+.modal-stickers span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.modal-stickers span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.modal-stickers span:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.modal__close {
+  position: static;
+  margin-top: 8px;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px) scale(1.2);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(220deg);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float-sticker {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 720px) {
+  .actions {
+    height: 200px;
+  }
+
+  .btn {
+    padding: 14px 28px;
+  }
+}
